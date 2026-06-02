@@ -1,0 +1,605 @@
+@import "tailwindcss";
+
+:root {
+  /* Surfaces */
+  --bg-base:      #0a0a0f;
+  --bg-surface:   #111118;
+  --bg-elevated:  #1a1a24;
+  --bg-overlay:   #1f1f2e;
+  --bg-hover:     rgba(255,255,255,0.05);
+  --bg-active:    rgba(0,229,255,0.12);
+
+  /* Borders */
+  --border:         #252535;
+  --border-hover:   #3a3a52;
+  --border-active:  var(--accent);
+  --border-subtle:  #1e1e2d;
+
+  /* Text */
+  --text-primary:   #ebebf5;
+  --text-secondary: #9090a8;
+  --text-tertiary:  #606078;
+  --text-muted:     #3e3e58;
+  --text-on-accent: #000000;
+
+  /* Accent */
+  --accent:        #00e5ff;
+  --accent-hover:  #33eeff;
+  --accent-dim:    rgba(0,229,255,0.12);
+  --accent-glow:   rgba(0,229,255,0.25);
+  --accent-subtle: rgba(0,229,255,0.06);
+
+  /* Status */
+  --success:     #22c55e;
+  --success-dim: rgba(34,197,94,0.12);
+  --warning:     #eab308;
+  --warning-dim: rgba(234,179,8,0.12);
+  --error:       #ef4444;
+  --error-dim:   rgba(239,68,68,0.12);
+
+  /* Entity colors */
+  --entity-person:  #ff6b6b;
+  --entity-concept: #4ecdc4;
+  --entity-event:   #ffe66d;
+  --entity-object:  #a78bfa;
+  --entity-idea:    #51cf66;
+
+  /* Edge strengths */
+  --edge-strong:  rgba(255,255,255,0.85);
+  --edge-medium:  rgba(255,255,255,0.45);
+  --edge-weak:    rgba(255,255,255,0.18);
+  --edge-neutral: rgba(255,255,255,0.06);
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  --text-2xs:   9px;
+  --text-xs:    11px;
+  --text-sm:    12px;
+  --text-base:  13px;
+  --text-md:    14px;
+  --text-lg:    16px;
+  --text-xl:    20px;
+  --text-2xl:   24px;
+  --weight-normal:   400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+  --weight-black:    800;
+  --leading-tight:   1.25;
+  --leading-snug:    1.4;
+  --leading-normal:  1.6;
+  --leading-relaxed: 1.75;
+
+  /* Spacing (8px scale) */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+
+  /* Radius scale */
+  --radius-xs:   4px;
+  --radius-sm:   6px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-2xl:  20px;
+  --radius-pill: 9999px;
+
+  /* Shadow scale */
+  --shadow-xs:     0 1px 2px rgba(0,0,0,0.3);
+  --shadow-sm:     0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md:     0 4px 16px rgba(0,0,0,0.5);
+  --shadow-lg:     0 8px 32px rgba(0,0,0,0.6);
+  --shadow-xl:     0 16px 48px rgba(0,0,0,0.7);
+  --shadow-accent: 0 4px 20px rgba(0,229,255,0.18);
+  --shadow-inset:  inset 0 1px 0 rgba(255,255,255,0.04);
+
+  /* Transition */
+  --transition-fast: 0.12s ease;
+  --transition-base: 0.18s ease;
+  --transition-slow: 0.28s ease;
+
+  /* Mobile bottom nav height */
+  --mobile-nav-h: 60px;
+  --mobile-topbar-h: 52px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Reset de decorações de texto ────────────────────── */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  text-decoration: none;
+}
+
+/* Remove underline e marcador padrão do <summary> */
+summary {
+  text-decoration: none;
+  list-style: none;
+  cursor: pointer;
+  outline: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary::marker { display: none; }
+
+/* ── React Flow overrides ─────────────────────────── */
+.react-flow { background: var(--bg-base) !important; }
+
+.react-flow__background pattern circle,
+.react-flow__background pattern path {
+  stroke: var(--border) !important;
+  fill:   var(--border) !important;
+}
+
+.react-flow__minimap {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+}
+
+.react-flow__minimap-mask { fill: rgba(10,10,15,0.7) !important; }
+
+.react-flow__controls {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.react-flow__controls-button {
+  background: transparent !important;
+  border-bottom: 1px solid var(--border) !important;
+  color: var(--text-secondary) !important;
+  fill: var(--text-secondary) !important;
+  transition: all var(--transition-fast) !important;
+}
+
+.react-flow__controls-button:hover {
+  background: var(--bg-elevated) !important;
+  color: var(--accent) !important;
+  fill: var(--accent) !important;
+}
+
+/* ── Node pulse animation (used during recalculate) ─ */
+@keyframes node-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+@keyframes slide-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.recalculating .react-flow__node { animation: node-pulse 1.2s ease-in-out infinite; }
+
+/* ── Shared button helpers ───────────────────────── */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 18px;
+  background: var(--accent); border: none; border-radius: var(--radius-md);
+  color: #000; font-size: 13px; font-weight: 700; cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-accent);
+}
+.btn-primary:hover { filter: brightness(1.1); box-shadow: 0 6px 24px rgba(0,229,255,0.3); }
+.btn-primary:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px;
+  background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-md);
+  color: var(--text-secondary); font-size: 13px; font-weight: 500; cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.btn-secondary:hover { border-color: var(--border-hover); color: var(--text-primary); }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px;
+  background: transparent; border: 1px solid var(--border); border-radius: var(--radius-md);
+  color: var(--text-secondary); font-size: 13px; font-weight: 500; cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.btn-ghost:hover { background: var(--bg-elevated); color: var(--text-primary); }
+
+.btn-destructive {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px;
+  background: var(--error-dim); border: 1px solid #ef444444; border-radius: var(--radius-md);
+  color: #f87171; font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.btn-destructive:hover { border-color: var(--error); color: var(--error); background: #ef444430; }
+
+/* ── Icon button ─────────────────────────────────── */
+.icon-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; flex-shrink: 0;
+  background: none; border: none; border-radius: var(--radius-sm);
+  color: var(--text-muted); cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.icon-btn:hover { background: var(--bg-elevated); color: var(--text-primary); }
+
+/* ── Card surface ────────────────────────────────── */
+.card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast);
+}
+.card:hover { border-color: var(--border-hover); }
+
+/* ── Label pill (entity type badge) ─────────────── */
+.type-badge {
+  display: inline-block;
+  padding: 2px 8px; border-radius: 4px;
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+
+/* ── Responsive layout helpers ──────────────────── */
+.mobile-only   { display: none !important; }
+.desktop-only  { display: flex; }
+
+@media (max-width: 767px) {
+  .mobile-only   { display: block !important; }
+  .desktop-only  { display: none !important; }
+}
+
+/* ── Mobile-safe areas & layout ─────────────────── */
+@media (max-width: 767px) {
+  /* Graph overlay controls smaller on mobile */
+  .graph-topbar-search { width: 180px !important; }
+  .graph-strength-panel { transform: scale(0.9); transform-origin: top right; }
+
+  /* Bottom nav */
+  .mobile-bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: var(--mobile-nav-h);
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border);
+    display: flex !important;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 100;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.5);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  .mobile-bottom-nav-item {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    padding: 8px 16px; min-width: 64px;
+    background: none; border: none; cursor: pointer;
+    color: var(--text-muted); font-size: 10px; font-weight: 500;
+    transition: color var(--transition-fast);
+    min-height: 44px; justify-content: center;
+  }
+  .mobile-bottom-nav-item.active { color: var(--accent); }
+  .mobile-bottom-nav-item.active svg { filter: drop-shadow(0 0 4px var(--accent)); }
+
+  /* Mobile topbar */
+  .mobile-topbar {
+    display: flex !important;
+    height: var(--mobile-topbar-h);
+    flex-shrink: 0;
+  }
+
+  /* Content padding for mobile nav */
+  .main-content-mobile {
+    padding-bottom: var(--mobile-nav-h);
+  }
+
+  /* Entity panel as bottom sheet */
+  .entity-panel-mobile {
+    position: fixed !important;
+    bottom: var(--mobile-nav-h);
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    width: 100% !important;
+    min-width: unset !important;
+    max-height: 70vh;
+    border-left: none !important;
+    border-top: 1px solid var(--border) !important;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0 !important;
+    z-index: 90;
+    box-shadow: 0 -8px 40px rgba(0,0,0,0.7);
+  }
+
+  /* Modal full-screen on mobile */
+  .modal-mobile {
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    border-radius: 0 !important;
+  }
+
+  /* Document cards on mobile */
+  .docs-table-row-mobile {
+    display: flex !important;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 16px !important;
+  }
+
+  /* Filter scroll */
+  .filter-bar-mobile {
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+  .filter-bar-mobile::-webkit-scrollbar { height: 0; }
+}
+
+/* ── Scrollbar ───────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-hover); }
+
+/* ── Focus ring ──────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Tiptap editor ───────────────────────────────── */
+.rich-note-editor .tiptap {
+  outline: none;
+  min-height: 80px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-primary);
+  padding: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  transition: border-color var(--transition-fast);
+}
+.rich-note-editor .tiptap:focus {
+  border-color: var(--border-hover);
+}
+
+.rich-note-editor .tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--text-muted);
+  pointer-events: none;
+  height: 0;
+}
+
+.rich-note-editor .tiptap h2 { font-size: 15px; font-weight: 700; margin: 10px 0 4px; color: var(--text-primary); }
+.rich-note-editor .tiptap h3 { font-size: 13px; font-weight: 600; margin: 8px 0 3px; color: var(--text-primary); }
+.rich-note-editor .tiptap p  { margin-bottom: 4px; }
+.rich-note-editor .tiptap ul,
+.rich-note-editor .tiptap ol { padding-left: 18px; margin: 4px 0; }
+.rich-note-editor .tiptap li { margin-bottom: 2px; }
+.rich-note-editor .tiptap strong { color: var(--text-primary); font-weight: 700; }
+.rich-note-editor .tiptap em    { color: var(--text-secondary); }
+.rich-note-editor .tiptap code {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+.rich-note-editor .tiptap blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+  color: var(--text-secondary);
+  margin: 8px 0;
+}
+
+/* ── Notion-style editor ─────────────────────────── */
+.notion-editor .tiptap {
+  outline: none;
+  min-height: 400px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text-primary);
+  padding: 24px 0 40px;
+  caret-color: var(--accent);
+}
+
+.notion-editor .tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--text-muted);
+  pointer-events: none;
+  height: 0;
+  font-size: 15px;
+}
+
+.notion-editor .tiptap h1 {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 28px 0 6px;
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+}
+.notion-editor .tiptap h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 22px 0 5px;
+  letter-spacing: -0.3px;
+  line-height: 1.3;
+}
+.notion-editor .tiptap h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 18px 0 4px;
+  line-height: 1.4;
+}
+.notion-editor .tiptap p { margin-bottom: 6px; }
+.notion-editor .tiptap ul,
+.notion-editor .tiptap ol {
+  padding-left: 24px;
+  margin: 6px 0;
+}
+.notion-editor .tiptap li { margin-bottom: 3px; }
+.notion-editor .tiptap strong { font-weight: 700; }
+.notion-editor .tiptap em { color: var(--text-secondary); font-style: italic; }
+.notion-editor .tiptap u { text-decoration: underline; text-underline-offset: 3px; }
+.notion-editor .tiptap a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.notion-editor .tiptap code {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 13px;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  color: var(--accent);
+}
+.notion-editor .tiptap pre {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin: 12px 0;
+  overflow-x: auto;
+}
+.notion-editor .tiptap pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+.notion-editor .tiptap blockquote {
+  border-left: 3px solid var(--accent);
+  padding: 4px 0 4px 16px;
+  color: var(--text-secondary);
+  margin: 10px 0;
+  font-style: italic;
+}
+.notion-editor .tiptap hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 20px 0;
+}
+
+/* ── Entity highlights ───────────────────────────── */
+.entity-hl {
+  cursor: pointer;
+  border-bottom: 2px solid;
+  border-radius: 2px;
+  padding: 0 1px;
+  transition: opacity 0.15s;
+}
+.entity-hl:hover { opacity: 0.75; }
+
+.entity-hl--person  { border-color: var(--entity-person);  background: #ff6b6b14; }
+.entity-hl--concept { border-color: var(--entity-concept); background: #4ecdc414; }
+.entity-hl--event   { border-color: var(--entity-event);   background: #ffe66d14; }
+.entity-hl--object  { border-color: var(--entity-object);  background: #a78bfa14; }
+.entity-hl--idea    { border-color: var(--entity-idea);    background: #51cf6614; }
+
+/* ── Drag handle pill ────────────────────────────── */
+.drag-handle-pill {
+  width: 40px; height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+  margin: 0 auto;
+  cursor: grab;
+}
+
+/* ── Table improvements ──────────────────────────── */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table thead tr {
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0;
+  background: var(--bg-surface); z-index: 1;
+}
+.data-table th {
+  padding: 10px 18px; text-align: left;
+  font-size: 10px; font-weight: 700; color: var(--text-muted);
+  letter-spacing: 0.8px; text-transform: uppercase; white-space: nowrap;
+}
+.data-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition-fast);
+}
+.data-table tbody tr:hover { background: var(--bg-elevated); }
+.data-table td { padding: 12px 18px; }
+
+/* ── Mobile table → cards ────────────────────────── */
+@media (max-width: 767px) {
+  .data-table thead { display: none; }
+  .data-table, .data-table tbody, .data-table tr, .data-table td {
+    display: block; width: 100%;
+  }
+  .data-table tr {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    margin: 8px 12px;
+    width: calc(100% - 24px);
+    background: var(--bg-elevated);
+    padding: 12px;
+  }
+  .data-table tr:hover { background: var(--bg-elevated); }
+  .data-table td {
+    padding: 4px 0;
+    display: flex; align-items: center; gap: 8px;
+    border: none;
+  }
+  .data-table td[data-label]::before {
+    content: attr(data-label);
+    font-size: 9px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.6px; color: var(--text-muted);
+    min-width: 72px; flex-shrink: 0;
+  }
+}
